@@ -18,12 +18,12 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Kedar Panchal
-email: kedar.t.panchal@outlook.com
+title: Dannie Jacob
+email: jacob.dannie@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "" # the base hostname & protocol for your site, e.g. http://example.com
-github_username: KedarPanchal
+github_username: jacobdannieam-byte
 
 # Build settings
 theme: jekyll-theme-hydejack
@@ -32,6 +32,15 @@ plugins:
 
 # Appearance
 accent_image: /assets/images/side_panel.jpg
+accent_color: "#ff1770"
+theme_color: "#0000ff"
+
+# Footer settings
+legal:
+  - title: "License"
+    url: "https://www.apache.org/licenses/LICENSE-2.0.txt"
+  - title: "Generated using Kedar Panchal's Site and Resume Generator"
+    url: "https://github.com/KedarPanchal/kedarpanchal.github.io"
 
 # Exclude from processing.
 # The following items will not be processed, by default.
