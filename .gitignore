@@ -1,12 +1,10 @@
 dist
+.build
+node_modules
+coverage
+test-results
+.vite
+*.tsbuildinfo
 
 .DS_Store
 **/__pycache__/
-
-site/rendered_*
-site/_site
-site/.sass-cache
-site/.jekyll-cache
-site/.jekyll-metadata
-site/vendor
-site/.bundle
