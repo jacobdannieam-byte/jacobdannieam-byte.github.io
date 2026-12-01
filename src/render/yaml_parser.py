@@ -50,7 +50,7 @@ class YamlParser:
             raise ValueError(f"Expected a list or 'all' for 'include' in key '{key}', but got {type(value['include'])}.")
         
         # Remove excluded items from the result if "exclude" is specified
-        if "exclude" in value:
+        if "exclude" in value and value["exclude"] is not None:
             if not isinstance(value["exclude"], list) and value["exclude"] != "all":
                 raise ValueError(f"Expected a list for 'exclude' in key '{key}', but got {type(value['exclude'])}.")
             if value["exclude"] == "all":

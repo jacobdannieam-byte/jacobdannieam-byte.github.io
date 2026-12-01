@@ -6,38 +6,26 @@ education:
     - university
     - degree
     - location
-    - gpa
+    - gpa 
     - start
     - end
-    - courses:
-        exclude:
-          - Programming Languages
-          - Multivariable Calculus
-
+    - courses
+    - awards
 experience:
   include:
     - 0
     - 1
-    - 2
-    - 4
 
-projects:
-  include:
-    - 0
-    - 1
-    - 2
-    - 5
+extracurriculars:
+  include: all
 
 skills:
   include:
     - languages:
         exclude:
           - Haskell
-    - frameworks
     - tools
+   
 
-certifications:
-  include:
-    - 2
-    - 3
-    - 4
+hobbies:
+  include: all

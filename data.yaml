@@ -1,196 +1,118 @@
-name: Kedar Panchal
+name: Dannie Jacob
 
 info:
-  email: kedar.t.panchal@outlook.com
-  phone: +1 (737) 205-9033
-  website: kedarpanchal.dev
-  github: KedarPanchal
-  hugging-face: KedarPanchal
-  linkedin: kedarpanchal
+  email: jacob.dannie@gmail.com
+  phone: (346) 434-8811
   miscellaneous:
     - US Citizen
-    - TS/SCI Clearance
+    - Based in Houston
 
 education:
   university: Texas A&M University
-  degree: Bachelor of Science in Computer Science
+  degree: Bachelor of Science in Aerospace Engineering
   location: College Station, TX
   start: August 2025
-  end: May 2028
-  gpa: 4.0
+  end: December 2028
+  gpa: 3.75
   courses:
-    - Software Engineering
-    - Computer Systems
-    - Cryptography
-    - Data Structures and Algorithms
-    - Computer Organization
-    - Programming Languages
-    - Program Systems and Design
-    - Linear Algebra
-    - Statistics
-    - Multivariable Calculus
+    - AERO 222 Numerical Methods (Python)
+    - CSCE 120 (C++)
+    - CSCE 221 Data Structures and Algorithms (C++)
+    - AERO 304 and 306 Structual Analysis 1&2 (FEA)
+    - AERO 212 Aerothermodynamics
+  awards:
+    - AP Scholar with Distinction
+    - National Merit Scholar
+    - Recipient of the Keep Pearland Beautiful Scholarship Award
+    - 2nd Place Math Olympiad Local AIME
 
 experience:
-  - title: Software Engineer Intern, Mission Systems
-    company: Northrop Grumman
-    location: San Antonio, TX
+  - title: Robotics Teacher
+    company: Cloud9 Robotics/Monart
+    location: Pearland, TX
+    start: June 2021
+    end: August 2024
+    bullets:
+      - Promoted from Teaching Assistant to Robotics Teacher; managed the academic and behavioral well-being of 300+ students.
+      - Addressed academic and behavioral issues to improve performance and promote maturity among students.
+      - Taught middle and high school students Lego WeDo and VEX Robotics.
+  - title: Trip Staff at Outdoor Adventures
+    company: Texas A&M University Rec Center
+    location: College Station, TX
+    start: August 2026
+    end: Present
+    bullets:
+      - Led university students and faculty on clinics, half-day, and multi-day outdoor excursions (e.g., backpacking, camping, climbing).
+      - Facilitated all phases of outdoor recreation programming, including pre-trip planning, equipment packing, safety orientations, and post-trip debriefings.
+extracurriculars:
+  - title: TAMU Sounding Rocketry Team - IREC - RECO 
+    start: August 2026
+    end: Present
+    bullets:
+      - Compete in the ESRA International Rocket Engineering Competition (IREC) by designing high-power rocket recovery systems.
+      - Design and assemble the recovery bay housing recovery critical flight computers, altimeters, and GPS hardware used to monitor descent.
+      - Engineer separation mechanisms (BP Ejection Charges) and parachute deployment.
+  - title: TAMU Bachelors+ - Machine Shop Fundamentals.
     start: June 2026
     end: August 2026
     bullets:
-      - Updated legacy C code to eliminate memory vulnerabilities by architecting and implementing agentic code translation system.
-      - Reduced agent hallucinations by developing self-improving feedback loop that evaluated code and created test cases.
-      - Automated documentation generation, code linting, and deployment by designing GitLab CI/CD pipelines.
-      - Reduced deployment time by creating Ansible playbook to configure multi-container Podman environment on SELinux server.
-      - Communicated project progress to executive stakeholders and demonstrated product to senior leadership.
-  - title: Research Assistant, Department of Computer Science
-    company: Texas A&M University
-    location: College Station, TX
-    start: January 2026
-    end: Present
-    bullets:
-      - Conducted research on planning algorithms for blind robots with limited sensing capabilities.
-      - Validated algorithm by implementing simulation environment in C++ and CGAL.
-  - title: AI Engineer
-    company: Firelight Innovations
-    location: College Station, TX
-    start: September 2025
-    end: January 2026
-    bullets:
-      - Automated live website development during client calls by developing LangChain agent with video conferencing integration.
-      - Improved response time and context retrieval by connecting to LLM-optimized databases such as Redis and ChromaDB.
-  - title: Student Researcher, Department of Animal Science
-    company: Texas A&M University
-    location: College Station, TX
-    start: August 2025
-    end: December 2025
-    bullets:
-      - Created system dynamics models in Vensim to generate synthetic datasets for ML-powered dairy farm analysis. 
-      - Researched components of Water-Energy-Food nexus in dairy farms to create accurate simulations. 
-      - Drafted system dynamics research paper for conference presentation.
-  - title: Automation Developer
-    company: MathNMore LLC
-    location: Austin, TX
-    start: July 2022
-    end: July 2025
-    bullets:
-     - Reduced loan payment notification time by 97.5% by developing JavaScript programs to automate late notice issuance.
-     - Tracked insurance payments for properties by writing JavaScript programs to interface with existing spreadsheet infrastructure.
-  - title: Assistant Project Manager
-    company: Recharge Realty LLC
-    location: Austin, TX
-    start: July 2022
-    end: July 2025
-    bullets:
-      - Project-managed and performed real-estate renovation projects on 4 class B and C properties across Texas. 
-      - Carried out various installation, repair, and make-ready tasks for property maintenance and upkeep. 
-      - Coordinated with team-members to verify properties met move-out standards defined in lease agreement.
-  - title: Academic Tutor
-    company: Eye Level Learning
-    location: Austin, TX
-    start: June 2024
-    end: December 2024
-    bullets:
-      - Tutored Pre-K to high school-aged students in English and math. 
-      - Designed summer camp science activities for elementary-aged students. 
-      - Revitalized older computers by installing lightweight Linux distributions like Puppy Linux and ChromeOS. 
-  - title: Summer Robotics Research Intern, RobIn Interactive Intelligence Lab
-    company: University of Texas at Austin
-    location: Austin, TX
-    start: June 2024
-    end: July 2024
-    bullets:
-      - Trained award-winning BaRiFlex robotic graspers with reinforcement machine learning to manipulate surroundings. 
-      - Developed Python scripts to encode sensor data collected by Robot Operating System into AI-friendly HDF5 archives. 
-      - Programmed feedforward and convolutional neural networks to train robotic arm using PyTorch. 
-      - Designed Docker containers for cross-platform development on Linux-exclusive software. 
-      - Constructed the robot apparatus used in the research using 3-D printed material. 
-  - title: Academic Tutor
-    company: Global Impact Initiative
-    location: Austin, TX
-    start: June 2023
-    end: August 2023
-    bullets:
-      - Tutored Afghan and Ukrainian refugees in English and math. 
-      - Created lesson plans tailored to student's unique academic needs. 
-      - Frequently corresponded with parents to create an ever-evolving, continuous learning environment.
-
-projects:
-  - title: IMC Prosperity 4
-    start: April 2026
-    end: May 2026
-    url: https://github.com/KedarPanchal/IMC-Prosperity-4
-    bullets:
-      - Analyzed commodity market data to place within top 2.6% of competitors by building dashboard with Python and Matplotlib.
-      - Classified competing informed traders and detected outliers by implementing k-means clustering and isolation tree algorithms.
-      - Extracted meaningful patterns from noisy time-series data by preprocessing with Fourier transforms and Haar wavelet transforms.
-  - title: Mr. Breathe
-    start: January 2026
-    end: January 2026
-    url: https://devpost.com/software/mr-breathe
-    bullets:
-      - Detected and classified respiratory diseases by inventing intelligent spirometer.
-      - Interfaced spirometer with Swift iOS app for real-time data analysis using custom bluetooth code.
-      - Served data to app using Spring Boot backend and PostgreSQL database.
-  - title: Hello World from Scratch
+      - Completed an intensive, hands-on machining program bridging theoretical CAD and physical manufacturing.
+      - Utilized intermediate machining methods (lathe, mill, and more) and gained direct experience with limit and fit charts and raw stock materials.
+      - Operated basic CNC mill and single-point thread cutting, manufacturing multiple finished parts.
+      - Mentored under an experienced machinist in the Aerospace and Defense field.
+  - title: CSH Honors Project - "Hello World from Scratch" (Bootloader)
     start: September 2025
     end: December 2025
     url: https://github.com/CSCE-120-Honors-Project/Hello-World-from-Scratch
     bullets:
       - Developed bare-metal bootloader on ARM Cortex A53 chip to load and execute program from disk.
-      - Wrote FAT32 filesystem and VirtIO disk drivers in C.
-  - title: FLAN T5-Small Fine-Tuend for Summarization
-    start: July 2025
-    end: July 2025
-    url: https://huggingface.co/KedarPanchal/flan-t5-small-summary-finetune
+      - Wrote Bootloader in assembly, and FAT32 filesystem and VirtIO disk drivers in C.
+  - title: Sick$10k - RescueDrone
+    start: December 2025
+    end: March 2026
+    url: https://docs.google.com/document/d/1UOp0H5T7svw8YWIZaN7CfnbJ704TO2eP/view?rtpof=true&
     bullets:
-      - Fine-tuned FLAN-T5-Small transformer trained to summarize text. 
-      - Trained on abstracts from publicly available research papers and their summaries. 
-      - Hugging Face Transformers framework used to fine-tune model using Low Rank Adaptation (LoRA).
-  - title: Fine-Tuning EfficientNet-B1 for Breast Cancer Classification
-    start: June 2025
+      - Built physics-accurate digital twin environments in NVIDIA Isaac Sim and Pegasus Simulator on High-Performance Research Computing (HPRC) GPU clusters to simulate RTX LiDAR sensors (SICK picoScan150, RPLIDAR A1) and test quadcopter navigation.
+      - Validated real-time 2D/2.5D ROS 2 mapping with slam_toolbox, TF transforms, and sensor fusion in simulation prior to hardware deployment.
+      - Co-developed system architecture combining dual-planar LiDARs, PixHawk flight controller, an NVIDIA Jetson Orin Nano, and an ESP32 LoRa radio bridge. Placed Top 10 Nationally at SICK $10k Competition.
+  - title: MSC Conway Fitzhugh - Leadership Seminar in Italy
+    start: December 2025
+    end: December 2025
+    bullets:
+      - Selected as 1 of 14 first-year honors students for a selective three-week experiential leadership seminar across Italy (Rome, Tuscania, Florence, Venice), applying cross-cultural frameworks to ethical decision-making and organizational impact. Intended for Buisness Honors and National Merit Scholars.
+  - title: IndiaWaale Bollywood Dance Team - Boys Captain
+    start: August 2022
     end: June 2025
-    url: https://github.com/KedarPanchal/Fine-Tuning-EfficientNet-B1-for-Breast-Cancer-Classification
     bullets:
-      - Fine-tuned EfficientNet-B1 convolutional neural network using PyTorch to detect malignant tumors in ultrasounds. 
-      - Presented fine-tuning and data preprocessing pipeline in Jupyter Notebook.
-  - title: GIMP AI Inpainter
-    start: January 2025
-    end: March 2025
-    url: https://github.com/KedarPanchal/GIMP-AI-Inpainting
+      - Performed at major events including Rockets vs. Mavs halftime show (Infused Performing Arts), Houston ICC Dance Competition (1st place), Pearland & Houston Holi x3, and multiple schools’ Cultural Extravaganzas.
+      - As Captain of 2 years, Collaborated across diverse ethnic dance styles to choreograph and execute original performances.
+  - title: Thrive SAIV - Small Group Leadership
+    start: March 2025
+    end: Present
     bullets:
-      - Added generative AI inpainting capabilities to GIMP 3.0 by developing Python plugin that leveraged Hugging Face Diffusers.
-
+      - Co-led a campus fellowship of 200+ members to foster a cultural space for Asian students.
+      - Planned and ran kickoff events, socials, and mixers each semester to welcome new students and build initial engagement.
+      - Facilitated weekly inductive Bible study sessions at All Faiths Chapel, guiding peers through open and collaborative discussions.
 skills:
   languages:
-    - Bash
     - C/C++
-    - Haskell
-    - HTML/CSS
-    - Java
     - Python
-    - SQL
-    - TypeScript/JavaScript
-  frameworks:
-    - FastAPI
-    - LangGraph
-    - Next.js
-    - React
+    - JavaScript
+    - Bash
   tools:
     - Docker
     - Git
-    - GitLab CI/CD
-    - GitHub Actions
     - Linux
-    - PostgreSQL
-    - Redis
+    - CAD (Autodesk, Solidworks)
+    - FEA (Ansys)
+    - OpenRocket
+    - Unity/UnReal Engine
+  certifications:
 
-certifications:
-  - Get Started with Redis
-  - Deep Learning with Python
-  - Microsoft AI & ML Engineering
-  - DeepLearning.AI Machine Learning Specialization
-  - PCEP 30-02 Python Programmer
-  - "Certiport IT Specialist: Java"
-  - "Microsoft Office Specialist: Excel Associate"
-  - "Microsoft Office Specialist: Word Associate"
-  - "Microsoft Office Specialist: PowerPoint Associate"
+hobbies:
+  - Hobby Rocketry (NAR HPR L1 Certification)
+  - Tutoring 
+  - Hospital Volunteering (Ben Taub)
+  - All things to do with Nature 
+  - Birdwatching
+  - Bike Repair and Restoration
