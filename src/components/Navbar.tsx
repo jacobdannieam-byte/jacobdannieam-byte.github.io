@@ -100,6 +100,7 @@ export function Navbar({
             className="inline-flex items-center gap-1.5 rounded border border-white/[0.1] bg-[#121418] px-2.5 py-1.5 font-mono-telemetry text-[11px] uppercase tracking-wider text-[#9CA3AF] transition hover:border-[#38BDF8]/60 hover:text-[#F3F4F6]"
           >
             <Command className="h-3 w-3 text-[#38BDF8]" />
+            <span className="sm:hidden">Menu</span>
             <span className="hidden sm:inline">Ctrl+K</span>
           </button>
 

@@ -162,6 +162,14 @@ export function ProjectGrid({
                     onClick={() => onSelectProject(project)}
                     className="flex h-full w-full flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
                   >
+                    {/* Top Metadata Strip (kept clear of schematic artwork) */}
+                    <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0A0B0D]/90 px-4 py-2.5 font-mono-telemetry text-[10px] uppercase tracking-[0.14em]">
+                      <span className="text-[#38BDF8]">DOSSIER // {project.code}</span>
+                      <span className="truncate rounded border border-white/[0.1] bg-[#121418] px-2 py-0.5 text-[#9CA3AF]">
+                        {project.category}
+                      </span>
+                    </div>
+
                     {/* Schematic Thumbnail */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#0A0B0D]">
                       <img
@@ -170,12 +178,6 @@ export function ProjectGrid({
                         loading="lazy"
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                       />
-                      <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-[#0A0B0D]/85 to-transparent px-4 py-3 font-mono-telemetry text-[10px] uppercase tracking-[0.14em]">
-                        <span className="text-[#38BDF8]">DOSSIER // {project.code}</span>
-                        <span className="rounded border border-white/[0.12] bg-[#0A0B0D]/80 px-2 py-0.5 text-[#9CA3AF]">
-                          {project.category}
-                        </span>
-                      </div>
                     </div>
 
                     {/* Card Body */}

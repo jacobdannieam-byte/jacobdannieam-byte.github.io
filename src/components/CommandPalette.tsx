@@ -35,25 +35,8 @@ export function CommandPalette({
   resumeUrl,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    setQuery('');
-    const timer = window.setTimeout(() => inputRef.current?.focus(), 10);
-
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('keydown', handleKey);
-    };
-  }, [open, onClose]);
 
   const actions = useMemo<PaletteAction[]>(() => {
     const navActions: PaletteAction[] = [
@@ -181,6 +164,48 @@ export function CommandPalette({
     );
   }, [actions, query]);
 
+  useEffect(() => {
+    setSelectedIndex(0);
+  }, [query, open]);
+
+  useEffect(() => {
+    if (!open) return;
+    setQuery('');
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 10);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.clearTimeout(timer);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setSelectedIndex((prev) => (filtered.length === 0 ? 0 : (prev + 1) % filtered.length));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSelectedIndex((prev) =>
+          filtered.length === 0 ? 0 : (prev - 1 + filtered.length) % filtered.length
+        );
+      } else if (e.key === 'Enter' && filtered[selectedIndex]) {
+        e.preventDefault();
+        filtered[selectedIndex].run();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [open, filtered, selectedIndex, onClose]);
+
   if (!open) return null;
 
   return (
@@ -216,22 +241,25 @@ export function CommandPalette({
           </button>
         </div>
 
-        <div className="max-h-[58dvh] overflow-y-auto p-2">
+        <div data-lenis-prevent className="max-h-[58dvh] overflow-y-auto p-2">
           {filtered.length === 0 ? (
             <div className="px-4 py-8 text-center font-mono-telemetry text-xs uppercase tracking-wider text-[#9CA3AF]">
               No matching command or dossier found.
             </div>
           ) : (
             <ul className="space-y-1">
-              {filtered.map((action) => (
+              {filtered.map((action, idx) => (
                 <li key={action.id}>
                   <button
                     type="button"
+                    onMouseEnter={() => setSelectedIndex(idx)}
                     onClick={() => {
                       action.run();
                       onClose();
                     }}
-                    className="flex w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left transition hover:bg-white/[0.06]"
+                    className={`flex w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left transition ${
+                      idx === selectedIndex ? 'bg-white/[0.08]' : 'hover:bg-white/[0.06]'
+                    }`}
                   >
                     <div className="flex items-center gap-3">
                       {action.group === 'Fluid Solver' || action.group === 'Shader Views' ? (

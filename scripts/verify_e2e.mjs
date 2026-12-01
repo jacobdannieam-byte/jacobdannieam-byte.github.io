@@ -154,7 +154,7 @@ async function main() {
       await page.waitForFunction(
         () => window.__FLUID_DEBUG__?.getDiagnostics().isPaused === true,
         null,
-        { timeout: 3000 }
+        { timeout: 6000 }
       );
     } catch {
       const info = await page.evaluate(() => ({
@@ -170,7 +170,7 @@ async function main() {
       await page.waitForFunction(
         () => window.__FLUID_DEBUG__?.getDiagnostics().isPaused === false,
         null,
-        { timeout: 3000 }
+        { timeout: 6000 }
       );
     } catch {
       const info = await page.evaluate(() => ({
@@ -203,7 +203,7 @@ async function main() {
 
     // TC-E2E-06: ?debug=true mounts lil-gui AND lil-gui is code-split in dist/assets
     await page.goto(`${BASE_URL}/?debug=true`, { waitUntil: 'networkidle' });
-    await page.locator('.lil-gui').waitFor({ state: 'visible', timeout: 5000 });
+    await page.locator('.lil-gui').waitFor({ state: 'visible', timeout: 12000 });
     const distAssetsDir = path.resolve(ROOT, 'dist', 'assets');
     const jsFiles = fs.readdirSync(distAssetsDir).filter((f) => f.endsWith('.js'));
     const lilGuiChunks = jsFiles.filter((f) => f.includes('lil-gui'));

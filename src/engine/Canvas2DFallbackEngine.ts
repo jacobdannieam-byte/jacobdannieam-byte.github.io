@@ -24,6 +24,8 @@ export class Canvas2DFallbackEngine implements FluidEngineInstance {
   private readonly ctx: CanvasRenderingContext2D;
   private readonly maskCanvas: HTMLCanvasElement;
   private readonly maskCtx: CanvasRenderingContext2D;
+  private readonly alphaCanvas: HTMLCanvasElement;
+  private readonly alphaCtx: CanvasRenderingContext2D;
   private readonly callbacks: EngineCallbacks;
 
   private config: FluidConfig;
@@ -42,6 +44,7 @@ export class Canvas2DFallbackEngine implements FluidEngineInstance {
   private cursorSpeed = 0;
 
   private readonly onPointerMove: (e: PointerEvent) => void;
+  private readonly onPointerReset: () => void;
   private readonly onTouchMove: (e: TouchEvent) => void;
   private readonly onResize: () => void;
 
@@ -64,6 +67,12 @@ export class Canvas2DFallbackEngine implements FluidEngineInstance {
       throw new Error('Unable to acquire offscreen 2D mask context.');
     }
     this.maskCtx = maskCtx;
+    this.alphaCanvas = document.createElement('canvas');
+    const alphaCtx = this.alphaCanvas.getContext('2d');
+    if (!alphaCtx) {
+      throw new Error('Unable to acquire offscreen 2D alpha context.');
+    }
+    this.alphaCtx = alphaCtx;
     this.callbacks = callbacks;
     this.config = { ...DEFAULT_FLUID_CONFIG, ...initialConfig };
 
@@ -78,6 +87,9 @@ export class Canvas2DFallbackEngine implements FluidEngineInstance {
       if (e.pointerType === 'touch') return;
       this.handlePointerInput(e.clientX, e.clientY);
     };
+    this.onPointerReset = () => {
+      this.prevPointer = null;
+    };
     this.onTouchMove = (e: TouchEvent) => {
       const touch = e.touches[0];
       if (touch) {
@@ -87,7 +99,10 @@ export class Canvas2DFallbackEngine implements FluidEngineInstance {
     this.onResize = () => this.resize();
 
     window.addEventListener('pointermove', this.onPointerMove, { passive: true });
+    window.addEventListener('blur', this.onPointerReset, { passive: true });
+    document.addEventListener('pointerleave', this.onPointerReset, { passive: true });
     this.canvas.addEventListener('touchmove', this.onTouchMove, { passive: true });
+    this.canvas.addEventListener('touchend', this.onPointerReset, { passive: true });
     window.addEventListener('resize', this.onResize, { passive: true });
 
     this.resize();
@@ -111,7 +126,10 @@ export class Canvas2DFallbackEngine implements FluidEngineInstance {
     if (rect.width <= 0 || rect.height <= 0) return;
     const x = (clientX - rect.left) / rect.width;
     const y = 1 - (clientY - rect.top) / rect.height;
-    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    if (x < 0 || x > 1 || y < 0 || y > 1) {
+      this.prevPointer = null;
+      return;
+    }
 
     this.cursorUv = [x, y];
     if (!this.prevPointer) {
@@ -195,6 +213,8 @@ export class Canvas2DFallbackEngine implements FluidEngineInstance {
       this.canvas.height = h;
       this.maskCanvas.width = w;
       this.maskCanvas.height = h;
+      this.alphaCanvas.width = w;
+      this.alphaCanvas.height = h;
     }
   }
 
@@ -267,25 +287,20 @@ export class Canvas2DFallbackEngine implements FluidEngineInstance {
       this.drawCoverImage(this.maskCtx, this.revealImg, w, h);
       this.maskCtx.globalCompositeOperation = 'destination-in';
 
-      const alphaCanvas = document.createElement('canvas');
-      alphaCanvas.width = w;
-      alphaCanvas.height = h;
-      const aCtx = alphaCanvas.getContext('2d');
-      if (aCtx) {
-        for (const node of this.trail) {
-          const px = node.x * w;
-          const py = (1 - node.y) * h;
-          const grad = aCtx.createRadialGradient(px, py, 0, px, py, node.radius);
-          grad.addColorStop(0, `rgba(255,255,255,${node.alpha})`);
-          grad.addColorStop(0.65, `rgba(255,255,255,${node.alpha * 0.45})`);
-          grad.addColorStop(1, 'rgba(255,255,255,0)');
-          aCtx.fillStyle = grad;
-          aCtx.beginPath();
-          aCtx.arc(px, py, node.radius, 0, Math.PI * 2);
-          aCtx.fill();
-        }
-        this.maskCtx.drawImage(alphaCanvas, 0, 0);
+      this.alphaCtx.clearRect(0, 0, w, h);
+      for (const node of this.trail) {
+        const px = node.x * w;
+        const py = (1 - node.y) * h;
+        const grad = this.alphaCtx.createRadialGradient(px, py, 0, px, py, node.radius);
+        grad.addColorStop(0, `rgba(255,255,255,${node.alpha})`);
+        grad.addColorStop(0.65, `rgba(255,255,255,${node.alpha * 0.45})`);
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        this.alphaCtx.fillStyle = grad;
+        this.alphaCtx.beginPath();
+        this.alphaCtx.arc(px, py, node.radius, 0, Math.PI * 2);
+        this.alphaCtx.fill();
       }
+      this.maskCtx.drawImage(this.alphaCanvas, 0, 0);
       this.maskCtx.globalCompositeOperation = 'source-over';
       this.ctx.drawImage(this.maskCanvas, 0, 0);
     }
@@ -297,7 +312,10 @@ export class Canvas2DFallbackEngine implements FluidEngineInstance {
     this.destroyed = true;
     this.pause();
     window.removeEventListener('pointermove', this.onPointerMove);
+    window.removeEventListener('blur', this.onPointerReset);
+    document.removeEventListener('pointerleave', this.onPointerReset);
     this.canvas.removeEventListener('touchmove', this.onTouchMove);
+    this.canvas.removeEventListener('touchend', this.onPointerReset);
     window.removeEventListener('resize', this.onResize);
   }
 }

@@ -37,6 +37,8 @@ export function HeroLiquidReveal({
 
   const reducedMotion = useReducedMotion();
   const isIntersecting = useIntersectionObserver(containerRef, { threshold: 0 });
+  const isIntersectingRef = useRef(isIntersecting);
+  isIntersectingRef.current = isIntersecting;
   const [staticLayer, setStaticLayer] = useState<'base' | 'reveal'>('base');
   const [backend, setBackend] = useState<'webgl2' | 'canvas2d' | 'reduced-motion'>(
     reducedMotion ? 'reduced-motion' : 'webgl2'
@@ -111,7 +113,7 @@ export function HeroLiquidReveal({
       if (document.hidden) {
         engine.pause();
         onSolverStatusChange?.({ active: false, backend: engine.getDiagnostics().backend });
-      } else if (isIntersecting) {
+      } else if (isIntersectingRef.current) {
         engine.resume();
         onSolverStatusChange?.({ active: true, backend: engine.getDiagnostics().backend });
       }
@@ -362,22 +364,25 @@ export function HeroLiquidReveal({
 
           {/* Bottom-Right Live Cursor Telemetry Hint */}
           <div className="flex flex-col items-start gap-2 border-l border-white/[0.12] pl-4 font-mono-telemetry text-[11px] uppercase tracking-[0.15em] text-[#9CA3AF] lg:items-end lg:border-l-0 lg:border-r lg:pl-0 lg:pr-4">
-            <div className="flex items-center gap-2 text-[#F3F4F6]">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#38BDF8]" />
+            <div className="flex flex-wrap items-center gap-2 text-[#F3F4F6]">
+              <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#38BDF8]" />
               <span>MOVE CURSOR TO DISTURB FLOW</span>
-              <span ref={coordReadoutRef} className="text-[#38BDF8]">
+              <span ref={coordReadoutRef} className="whitespace-nowrap text-[#38BDF8]">
                 [0.55, 0.48]
               </span>
             </div>
-            <div className="flex items-center gap-3 text-[10px] text-[#9CA3AF]">
-              <span>
-                FLOW VELOCITY: <span ref={speedReadoutRef} className="text-[#E85D04]">M 0.00</span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-[#9CA3AF]">
+              <span className="whitespace-nowrap">
+                FLOW VELOCITY:{' '}
+                <span ref={speedReadoutRef} className="whitespace-nowrap text-[#E85D04]">
+                  M 0.00
+                </span>
               </span>
-              <span>·</span>
+              <span className="hidden sm:inline">·</span>
               <button
                 type="button"
                 onClick={() => onNavigateSection('work')}
-                className="pointer-events-auto inline-flex items-center gap-1 text-[#9CA3AF] transition hover:text-[#F3F4F6]"
+                className="pointer-events-auto inline-flex items-center gap-1 whitespace-nowrap text-[#9CA3AF] transition hover:text-[#F3F4F6]"
               >
                 SCROLL TO TELEMETRY
                 <ArrowDown className="h-3 w-3" />

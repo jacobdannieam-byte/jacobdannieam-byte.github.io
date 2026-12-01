@@ -310,8 +310,8 @@ def _generate_project_diagrams() -> None:
     main_pt = pts[98]
     draw.ellipse([apogee_pt[0] - 8, apogee_pt[1] - 8, apogee_pt[0] + 8, apogee_pt[1] + 8], fill=(232, 93, 4, 255))
     draw.ellipse([main_pt[0] - 8, main_pt[1] - 8, main_pt[0] + 8, main_pt[1] + 8], fill=(56, 189, 248, 255))
-    draw.text((apogee_pt[0] - 110, apogee_pt[1] - 36), "APOGEE 30,000 FT // DROGUE", font=mono_sm, fill=(232, 93, 4, 245))
-    draw.text((main_pt[0] - 190, main_pt[1] - 36), "1,500 FT // LINE-CUTTER MAIN", font=mono_sm, fill=(56, 189, 248, 245))
+    draw.text((apogee_pt[0] - 285, apogee_pt[1] - 36), "APOGEE 30,000 FT // DROGUE", font=mono_sm, fill=(232, 93, 4, 245))
+    draw.text((main_pt[0] - 290, main_pt[1] - 12), "1,500 FT // LINE-CUTTER MAIN", font=mono_sm, fill=(56, 189, 248, 245))
     # Avionics bay inset box
     draw.rounded_rectangle([720, 140, 1110, 320], radius=10, fill=(18, 20, 24, 220), outline=(232, 93, 4, 180), width=2)
     draw.text((744, 162), "REDUNDANT AVIONICS BAY", font=mono_sm, fill=(243, 244, 246, 240))

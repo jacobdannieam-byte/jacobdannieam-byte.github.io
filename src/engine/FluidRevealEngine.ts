@@ -81,8 +81,9 @@ export class FluidRevealEngine implements FluidEngineInstance {
   private readonly quadIbo: WebGLBuffer;
   private readonly shaders: WebGLShader[] = [];
   private readonly programs: ProgramWrapper[] = [];
-  private readonly textures: WebGLTexture[] = [];
-  private readonly framebuffers: WebGLFramebuffer[] = [];
+  private readonly imageTextures = new Set<WebGLTexture>();
+  private simTextures: WebGLTexture[] = [];
+  private simFramebuffers: WebGLFramebuffer[] = [];
 
   private readonly splatProgram: ProgramWrapper;
   private readonly curlProgram: ProgramWrapper;
@@ -109,8 +110,12 @@ export class FluidRevealEngine implements FluidEngineInstance {
   private revealImageEntry: ImageTextureEntry;
 
   private readonly onPointerMove: (e: PointerEvent) => void;
+  private readonly onPointerReset: () => void;
   private readonly onTouchMove: (e: TouchEvent) => void;
   private readonly onResize: () => void;
+  private readonly onContextLost: (e: Event) => void;
+  private readonly onContextRestored: () => void;
+  private fbosInitialized = false;
 
   public static createWithFallback(
     canvas: HTMLCanvasElement,
@@ -220,18 +225,26 @@ export class FluidRevealEngine implements FluidEngineInstance {
     this.baseImageEntry = this.createPlaceholderTexture(10, 11, 13);
     this.revealImageEntry = this.createPlaceholderTexture(18, 28, 42);
     this.loadImageTexture(baseImageUrl, (entry) => {
+      const oldTex = this.baseImageEntry.texture;
       this.baseImageEntry = entry;
+      this.deleteImageTexture(oldTex);
     });
     this.loadImageTexture(revealImageUrl, (entry) => {
+      const oldTex = this.revealImageEntry.texture;
       this.revealImageEntry = entry;
+      this.deleteImageTexture(oldTex);
     });
 
     this.resize();
     this.initFramebuffers();
+    this.fbosInitialized = true;
 
     this.onPointerMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
       this.handlePointerInput(e.clientX, e.clientY);
+    };
+    this.onPointerReset = () => {
+      this.prevPointer = null;
     };
     this.onTouchMove = (e: TouchEvent) => {
       const touch = e.touches[0];
@@ -242,10 +255,24 @@ export class FluidRevealEngine implements FluidEngineInstance {
     this.onResize = () => {
       this.resize();
     };
+    this.onContextLost = (e: Event) => {
+      e.preventDefault();
+      this.pause();
+    };
+    this.onContextRestored = () => {
+      if (this.destroyed) return;
+      this.initFramebuffers();
+      this.resume();
+    };
 
     window.addEventListener('pointermove', this.onPointerMove, { passive: true });
+    window.addEventListener('blur', this.onPointerReset, { passive: true });
+    document.addEventListener('pointerleave', this.onPointerReset, { passive: true });
     this.canvas.addEventListener('touchmove', this.onTouchMove, { passive: true });
+    this.canvas.addEventListener('touchend', this.onPointerReset, { passive: true });
     window.addEventListener('resize', this.onResize, { passive: true });
+    this.canvas.addEventListener('webglcontextlost', this.onContextLost);
+    this.canvas.addEventListener('webglcontextrestored', this.onContextRestored);
 
     // Subtle initial shockwave near vehicle nosecone so visitors immediately see the reveal
     this.triggerShockPulse(0.55, 0.48);
@@ -347,8 +374,8 @@ export class FluidRevealEngine implements FluidEngineInstance {
     if (!texture || !fbo) {
       throw new Error('Failed to allocate FBO.');
     }
-    this.textures.push(texture);
-    this.framebuffers.push(fbo);
+    this.simTextures.push(texture);
+    this.simFramebuffers.push(fbo);
 
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -408,7 +435,23 @@ export class FluidRevealEngine implements FluidEngineInstance {
     };
   }
 
+  private disposeSimFramebuffers(): void {
+    const gl = this.gl;
+    for (const tex of this.simTextures) gl.deleteTexture(tex);
+    for (const fbo of this.simFramebuffers) gl.deleteFramebuffer(fbo);
+    this.simTextures = [];
+    this.simFramebuffers = [];
+  }
+
+  private deleteImageTexture(tex: WebGLTexture): void {
+    if (this.imageTextures.delete(tex)) {
+      this.gl.deleteTexture(tex);
+    }
+  }
+
   private initFramebuffers(): void {
+    this.disposeSimFramebuffers();
+
     const simRes = computeGridResolution(
       this.config.simResolution,
       this.canvas.width,
@@ -433,7 +476,7 @@ export class FluidRevealEngine implements FluidEngineInstance {
     if (!tex) {
       throw new Error('Failed to create placeholder texture.');
     }
-    this.textures.push(tex);
+    this.imageTextures.add(tex);
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -455,7 +498,7 @@ export class FluidRevealEngine implements FluidEngineInstance {
       const gl = this.gl;
       const tex = gl.createTexture();
       if (!tex) return;
-      this.textures.push(tex);
+      this.imageTextures.add(tex);
 
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -527,7 +570,10 @@ export class FluidRevealEngine implements FluidEngineInstance {
 
     const x = (clientX - rect.left) / rect.width;
     const y = 1 - (clientY - rect.top) / rect.height;
-    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    if (x < 0 || x > 1 || y < 0 || y > 1) {
+      this.prevPointer = null;
+      return;
+    }
 
     this.cursorUv = [x, y];
     this.lastPointerActivity = performance.now();
@@ -757,6 +803,15 @@ export class FluidRevealEngine implements FluidEngineInstance {
     if (this.canvas.width !== w || this.canvas.height !== h) {
       this.canvas.width = w;
       this.canvas.height = h;
+      if (this.fbosInitialized) {
+        const nextSim = computeGridResolution(this.config.simResolution, w, h);
+        const aspectDelta =
+          Math.abs(nextSim.width / nextSim.height - this.velocity.width / this.velocity.height) /
+          Math.max(0.01, this.velocity.width / this.velocity.height);
+        if (aspectDelta > 0.1) {
+          this.initFramebuffers();
+        }
+      }
     }
   }
 
@@ -798,12 +853,18 @@ export class FluidRevealEngine implements FluidEngineInstance {
     this.pause();
 
     window.removeEventListener('pointermove', this.onPointerMove);
+    window.removeEventListener('blur', this.onPointerReset);
+    document.removeEventListener('pointerleave', this.onPointerReset);
     this.canvas.removeEventListener('touchmove', this.onTouchMove);
+    this.canvas.removeEventListener('touchend', this.onPointerReset);
     window.removeEventListener('resize', this.onResize);
+    this.canvas.removeEventListener('webglcontextlost', this.onContextLost);
+    this.canvas.removeEventListener('webglcontextrestored', this.onContextRestored);
 
     const gl = this.gl;
-    for (const tex of this.textures) gl.deleteTexture(tex);
-    for (const fbo of this.framebuffers) gl.deleteFramebuffer(fbo);
+    this.disposeSimFramebuffers();
+    for (const tex of this.imageTextures) gl.deleteTexture(tex);
+    this.imageTextures.clear();
     for (const prog of this.programs) gl.deleteProgram(prog.program);
     for (const sh of this.shaders) gl.deleteShader(sh);
     gl.deleteBuffer(this.quadVbo);

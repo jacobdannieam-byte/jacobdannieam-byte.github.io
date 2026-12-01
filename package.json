@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "npm run sync:resume && tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "sync:resume": "uv run python scripts/build_resume_pdf.py",
     "generate:assets": "uv run --with pillow --with numpy python scripts/generate_assets.py",
     "test:unit": "vitest run",
@@ -35,6 +35,6 @@
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.3",
     "vite": "^6.2.0",
-    "vitest": "^3.0.7"
+    "vitest": "^5.1.2"
   }
 }

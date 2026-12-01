@@ -68,6 +68,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     >
       <div
         ref={dialogRef}
+        data-lenis-prevent
         className="relative max-h-[90dvh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#121418] shadow-2xl"
       >
         {/* Sticky Modal Header */}
