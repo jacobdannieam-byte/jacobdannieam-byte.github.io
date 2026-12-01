@@ -7,9 +7,7 @@ on:
       - resume.view.yaml
       - site.view.yaml
       - .github/workflows/render.yaml
-      - src/render/renderer.py
-      - src/render/latex_renderer.py
-      - src/render/jekyll_renderer.py
+      - src/render/**
       - site/**
     branches:
       - main
@@ -34,14 +32,12 @@ jobs:
             resume:
               - "data.yaml"
               - "resume.view.yaml"
-              - "src/render/renderer.py"
-              - "src/render/latex_renderer.py"
+              - "src/render/**"
               - ".github/workflows/render.yaml"
             site:
               - "data.yaml"
               - "site.view.yaml"
-              - "src/render/renderer.py"
-              - "src/render/jekyll_renderer.py"
+              - "src/render/**"
               - "site/**"
               - ".github/workflows/render.yaml"
 

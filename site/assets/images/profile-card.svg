@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" role="img" aria-label="Dannie Jacob Aerospace Telemetry Card">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121418"/>
+      <stop offset="100%" stop-color="#0A0B0D"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E85D04"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <pattern id="techGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="360" height="400" rx="12" fill="url(#bgGrad)"/>
+  <rect width="360" height="400" rx="12" fill="url(#techGrid)"/>
+  <rect x="1" y="1" width="358" height="398" rx="11" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+  <!-- Top telemetry header -->
+  <text x="24" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.8" fill="#38BDF8">TELEMETRY // PROFILE</text>
+  <circle cx="326" cy="30" r="4" fill="#E85D04"/>
+  <line x1="24" y1="48" x2="336" y2="48" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+  <!-- Center mission patch emblem -->
+  <circle cx="180" cy="148" r="58" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <circle cx="180" cy="148" r="46" fill="#0F172A" stroke="url(#accentGrad)" stroke-width="2"/>
+  <path d="M 122 174 Q 180 116 238 122" fill="none" stroke="rgba(232,93,4,0.45)" stroke-width="1.5"/>
+  <text x="180" y="160" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="34" font-weight="800" letter-spacing="2" fill="#F3F4F6">DJ</text>
+
+  <!-- Identity block -->
+  <text x="180" y="246" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700" letter-spacing="1.5" fill="#F3F4F6">DANNIE JACOB</text>
+  <rect x="136" y="258" width="88" height="2" fill="#E85D04"/>
+  <text x="180" y="282" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="500" fill="#9CA3AF">B.S. Aerospace Engineering</text>
+  <text x="180" y="302" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="500" fill="#9CA3AF">Texas A&amp;M University</text>
+
+  <!-- Bottom coordinates -->
+  <line x1="24" y1="336" x2="336" y2="336" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <text x="24" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#9CA3AF">LOC</text>
+  <text x="336" y="362" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#38BDF8">30.6280° N, 96.3344° W</text>
+  <text x="24" y="380" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#9CA3AF">CLASS</text>
+  <text x="336" y="380" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#F3F4F6">DEC 2028 // HONORS</text>
+</svg>

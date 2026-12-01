@@ -21,8 +21,9 @@
 title: Dannie Jacob
 email: jacob.dannie@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
+  Aerospace Engineering student at Texas A&M University building high-power rocket recovery systems, autonomous UAV digital twins, and flight hardware.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://jacobdannieam-byte.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 github_username: jacobdannieam-byte
 
 # Build settings
@@ -31,9 +32,9 @@ plugins:
   - jekyll-feed
 
 # Appearance
-accent_image: /assets/images/side_panel.jpg
-accent_color: "#ff1770"
-theme_color: "#0000ff"
+accent_image: /assets/images/side_panel.png
+accent_color: "#E85D04"
+theme_color: "#0F172A"
 
 # Footer settings
 legal:

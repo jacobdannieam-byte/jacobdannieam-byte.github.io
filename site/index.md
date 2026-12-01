@@ -3,30 +3,23 @@
 # To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
 
 layout: page
-title: Kedar Panchal
+title: Dannie Jacob
 ---
 
 {% capture left_column %}
 Howdy!
 
-I'm a **computer science** and **cybersecurity honors** student at **Texas A&M 
-University** with a passion for robotics, software engineering, and artificial 
-intelligence. I enjoy exploring creative (and sometimes unorthodox) solutions 
-and tools to  solve problems, and I love learning about the field of computer 
-science as a whole.
+I'm an **Aerospace Engineering** student at **Texas A&M University** (National Merit Scholar, based in Houston / College Station) with a hands-on focus across flight systems, simulation, and software engineering.
 
-My work experience spans a **variety of fields**, including software 
-engineering, AI agent development, and automation in a **range of industries** 
-such as defense, web development, and real estate.
+On the **TAMU Sounding Rocketry Team (IREC)**, I design high-power rocket recovery bays, redundant dual-deploy avionics integrations, and separation mechanisms for 30,000-ft recovery missions.
 
-I'm currently conducting research at the **Distributed AI and Robotics Lab 
-(DAIR)** at Texas A&M under the guidance of Dr. Dylan Shell, where I am 
-developing  coverage algorithms for coordinating multiple, blind robots with 
-limited rotational precision.
+In autonomous flight and systems engineering, I've built physics-accurate quadcopter digital twins in **NVIDIA Isaac Sim**, **Pegasus Simulator**, and **ROS 2** on HPRC GPU clusters (**SICK $10K Challenge Top 10**), written a bare-metal ARM bootloader in assembly and C, and trained in manual and CNC machining.
+
+Outside the lab, I serve as Trip Staff with **TAMU Outdoor Adventures**, leading students and faculty on backcountry clinics and multi-day expeditions.
 {% endcapture %}
 
 {% capture right_column %}
-![Kedar Panchal]({{ site.baseurl }}/assets/images/me.png){: style="width: 75%; max-width: 300px; height: auto; margin-top: 45px;"}
+![Dannie Jacob]({{ site.baseurl }}/assets/images/profile-card.svg){: style="width: 85%; max-width: 320px; height: auto; margin-top: 25px;"}
 {% endcapture %}
 
 {% include two-column.html col1=left_column col2=right_column %}

@@ -23,6 +23,11 @@ order: {self._order_index}
         self._order_index += 1
         return result
 
+    @staticmethod
+    def _safe_liquid_attr(value: object) -> str:
+        """Avoid unescaped single quotes inside single-quoted Liquid include attributes."""
+        return str(value or "").replace("'", "’")
+
     def _experience(self, src: SimpleNamespace, dest: str) -> None:
         result_list = []
 
@@ -34,11 +39,11 @@ order: {self._order_index}
                     *[f"- {bullet}" for bullet in getattr(experience, "bullets", [])],
                     "{% endcapture %}",
                     "{% include experience-listing.html "
-                    + f"title='{experience.title}' "
-                    + f"company='{experience.company}' "
-                    + f"location='{experience.location}' "
-                    + f"start='{experience.start}' "
-                    + f"end='{experience.end}' "
+                    + f"title='{self._safe_liquid_attr(experience.title)}' "
+                    + f"company='{self._safe_liquid_attr(experience.company)}' "
+                    + f"location='{self._safe_liquid_attr(experience.location)}' "
+                    + f"start='{self._safe_liquid_attr(experience.start)}' "
+                    + f"end='{self._safe_liquid_attr(experience.end)}' "
                     + f"bullets=experience_{i} "
                     + " %}",
                 ]
@@ -102,7 +107,7 @@ order: {self._order_index}
                         *[f"- {item}" for item in items],
                         "{% endcapture %}",
                         "{% include dropdown-list.html "
-                        + f"title='{title}' "
+                        + f"title='{self._safe_liquid_attr(title)}' "
                         + f"content={category}_list "
                         + "short=true"
                         + " %}",
