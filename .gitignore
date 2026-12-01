@@ -9,3 +9,4 @@ site/.sass-cache
 site/.jekyll-cache
 site/.jekyll-metadata
 site/vendor
+site/.bundle

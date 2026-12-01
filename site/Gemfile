@@ -27,7 +27,9 @@ platforms :mingw, :x64_mingw, :mswin, :jruby do
 end
 
 # Performance-booster for watching directories on Windows
-gem "wdm", "~> 0.1", :platforms => [:mingw, :x64_mingw, :mswin]
+# Disabled: wdm 0.1.1 fails to compile on Ruby 3.2+/4.0 (rb_tainted_str_new removed);
+# Jekyll's listen gem falls back cleanly to directory polling on Windows.
+# gem "wdm", "~> 0.1", :platforms => [:mingw, :x64_mingw, :mswin]
 
 # Lock `http_parser.rb` gem to `v0.6.x` on JRuby builds since newer versions of the gem
 # do not have a Java counterpart.
