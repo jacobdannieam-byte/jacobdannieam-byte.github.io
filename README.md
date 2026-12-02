@@ -50,5 +50,6 @@ Open `http://localhost:5173` (or `http://localhost:5173/?debug=true` to launch t
 
 - [Architecture, Design System & Implementation Plan](docs/ARCHITECTURE_AND_PLAN.md)
 - [WebGL2 Navier-Stokes Fluid Engine Reference](docs/WEBGL_FLUID_ENGINE.md)
+- [WebGL Fluid UI & AI Design Taste Trade Study](docs/WEBGL_FLUID_UI_TRADE_STUDY.md)
 - [Content, Resume PDF & Asset Replacement Guide](docs/CONTENT_AND_ASSETS_GUIDE.md)
 - [Testing & Verification Guide](docs/TESTING_AND_VERIFICATION.md)
